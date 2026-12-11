@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Malvani Tadka | Homemade Malvani Food</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8ed;
+    color: #392015;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #641b12, #a83c1c);
+    color: white;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 17px;
+    color: #ffe4a8;
+    margin: 7px;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #35150e;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 8px 12px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffc65c;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.intro h2 {
+    color: #8e2918;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* MENU */
+
+.menu-section {
+    padding: 25px 5%;
+}
+
+.menu-section h2 {
+    text-align: center;
+    color: #8e2918;
+    margin-bottom: 22px;
+    font-size: 27px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.food-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(70,30,10,0.15);
+    text-align: center;
+    padding-bottom: 17px;
+    transition: transform 0.2s;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+}
+
+.food-card h3 {
+    color: #702318;
+    margin: 13px 5px 7px;
+    font-size: 19px;
+}
+
+.food-card p {
+    color: #795b49;
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #b22222 !important;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.price-note {
+    color: #795b49 !important;
+    font-size: 13px;
+}
+
+/* ADD TO CART */
+
+.add-cart-btn {
+    display: inline-block;
+    background: #198b45;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 22px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 7px;
+    font-size: 14px;
+}
+
+.add-cart-btn:hover {
+    background: #116c34;
+}
+
+.size-select {
+    padding: 8px;
+    margin: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* CART SECTION */
+
+.cart-section {
+    background: #fff3e0;
+    padding: 35px 5%;
+    margin-top: 25px;
+}
+
+.cart-section h2 {
+    text-align: center;
+    color: #8e2918;
+    margin-bottom: 22px;
+    font-size: 27px;
+}
+
+.cart-box {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(70,30,10,0.15);
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item strong {
+    color: #702318;
+}
+
+.cart-item input {
+    width: 58px;
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.remove-btn {
+    background: #b22222;
+    color: white;
+    border: none;
+    padding: 8px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.cart-total {
+    text-align: right;
+    color: #b22222;
+    font-size: 23px;
+    font-weight: bold;
+    margin: 22px 0;
+}
+
+.customer-details {
+    margin-top: 20px;
+}
+
+.customer-details h3 {
+    color: #702318;
+    margin-bottom: 12px;
+}
+
+.customer-details input,
+.customer-details textarea,
+.customer-details select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.customer-details textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.whatsapp-order-btn {
+    width: 100%;
+    background: #198b45;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.whatsapp-order-btn:hover {
+    background: #116c34;
+}
+
+.cart-empty {
+    text-align: center;
+    color: #795b49;
+    padding: 20px;
+}
+
+.cart-note {
+    color: #795b49;
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+/* MENU CARD */
+
+.menu-card-section {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff3e0;
+}
+
+.menu-card-section h2 {
+    color: #b22222;
+    margin-bottom: 25px;
+}
+
+.menu-card-image img {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #999;
+}
+
+/* CUSTOMER REVIEWS */
+
+.reviews-section {
+    padding: 40px 5%;
+    background: #fff8ed;
+    text-align: center;
+}
+
+.reviews-section h2 {
+    color: #8e2918;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.reviews-intro {
+    color: #795b49;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.review-box {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(70,30,10,0.15);
+}
+
+.review-stars {
+    color: #e6a400;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.review-box h3 {
+    color: #702318;
+    margin-bottom: 12px;
+}
+
+.review-box p {
+    color: #795b49;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.review-btn {
+    display: inline-block;
+    background: #198b45;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.review-btn:hover {
+    background: #116c34;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #641b12;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 30px;
+}
+
+.contact h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+.contact a {
+    color: #ffe4a8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.order-btn {
+    display: inline-block;
+    background: #198b45;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 22px;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 4px;
+    font-size: 13px;
+}
+
+.order-btn:hover {
+    background: #116c34;
+}
+
+/* FOOTER */
+
+footer {
+    background: #35150e;
+    color: white;
+    text-align: center;
+    padding: 16px;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 500px) {
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    .menu-section h2,
+    .cart-section h2 {
+        font-size: 23px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        margin: 7px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>🍤 Malvani Tadka</h1>
+    <p>Authentic Homemade Malvani Food</p>
+    <p>अस्सल मालवणी चव, घरगुती प्रेमासोबत!</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#fish">Fish</a>
+    <a href="#chicken">Chicken</a>
+    <a href="#special">Special</a>
+    <a href="#cart">My Cart 🛒</a>
+    <a href="#menu-card">Menu Card</a>
+    <a href="#reviews">Reviews ⭐</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HOME -->
+
+<section class="intro" id="home">
+    <h2>Welcome to Malvani Tadka!</h2>
+    <p>Enjoy delicious homemade Malvani food with authentic Konkani taste.</p>
+    <p>📍 Kolshet Road, Thane West</p>
+</section>
+
+<!-- FISH FRY -->
+
+<section class="menu-section" id="fish">
+<h2>🐟 Fish Fry | फिश फ्राय</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="images/Kolambi-fry.jpg" alt="Kolambi Fry">
+<h3>Prawns Fry</h3>
+<p>कोळंबी फ्राय</p>
+<p class="price">₹165 (8 pcs)</p>
+</div>
+
+<div class="food-card">
+<img src="images/Pomfret-fry.jpg" alt="Pomfret Fry">
+<h3>Pomfret Fry</h3>
+<p>पापलेट फ्राय</p>
+<p class="price-note">Price as per size</p>
+</div>
+
+<div class="food-card">
+<img src="images/Surmai-fry.jpg" alt="Surmai Fry">
+<h3>Surmai Fry</h3>
+<p>सुरमई फ्राय</p>
+<p class="price-note">Price as per size</p>
+</div>
+
+<div class="food-card">
+<img src="images/Bombil-fry.jpg" alt="Bombil Fry">
+<h3>Bombil Fry</h3>
+<p>बोंबील फ्राय</p>
+<p class="price">₹180 (5 pcs)</p>
+</div>
+
+<div class="food-card">
+<img src="images/Bangda-fry.jpg" alt="Bangda Fry">
+<h3>Bangda Fry</h3>
+<p>बांगडा फ्राय</p>
+<p class="price">₹100</p>
+</div>
+
+</div>
+</section>
+
+<!-- FISH CURRY -->
+
+<section class="menu-section">
+<h2>🍛 Fish Curry | माशाचे कालवण</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="images/Bangda-curry.jpg" alt="Bangda Curry">
+<h3>Bangda Curry</h3>
+<p>बांगड्याचे कालवण</p>
+<p class="price">₹180</p>
+</div>
+
+<div class="food-card">
+<img src="images/Surmai-curry.jpg" alt="Surmai Curry">
+<h3>Surmai Curry</h3>
+<p>सुरमईचे कालवण</p>
+<p class="price-note">Price as per size</p>
+</div>
+
+<div class="food-card">
+<img src="images/Pomfret-curry.jpg" alt="Pomfret Curry">
+<h3>Pomfret Curry</h3>
+<p>पापलेटचे कालवण</p>
+<p class="price-note">Price as per size</p>
+</div>
+
+</div>
+</section>
+
+<!-- CHICKEN -->
+
+<section class="menu-section" id="chicken">
+<h2>🍗 Chicken Special | चिकन स्पेशल</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="images/Chicken-masala.jpg" alt="Chicken Masala">
+<h3>Chicken Masala</h3>
+<p>चिकन मसाला</p>
+<p class="price">Regular ₹200 | Large ₹300</p>
+</div>
+
+<div class="food-card">
+<img src="images/Chicken-sukha.jpg" alt="Chicken Sukha">
+<h3>Chicken Sukha</h3>
+<p>चिकन सुक्का</p>
+<p class="price">₹200</p>
+</div>
+
+</div>
+</section>
+
+<!-- KOLAMBI -->
+
+<section class="menu-section">
+<h2>🍤 Kolambi Special | कोळंबी स्पेशल</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="images/Kolambi-masala.jpg" alt="Kolambi Masala">
+<h3>Prawns Masala</h3>
+<p>कोळंबी मसाला</p>
+<p class="price">Regular ₹210 | Large ₹320</p>
+</div>
+
+<div class="food-card">
+<img src="images/Kolambi-sukha.jpg" alt="Kolambi Sukha">
+<h3>Prawns Sukha</h3>
+<p>कोळंबी सुक्की</p>
+<p class="price">₹210</p>
+</div>
+
+<div class="food-card">
+<img src="images/Kolambi-fry.jpg" alt="Prawns Fry">
+<h3>Prawns Fry</h3>
+<p>कोळंबी फ्राय</p>
+<p class="price">₹165 (8 pcs)</p>
+</div>
+
+</div>
+</section>
+
+<!-- MUTTON -->
+
+<section class="menu-section" id="special">
+<h2>🥘 Mutton Special | मटण स्पेशल</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="images/Mutton-masala.jpg" alt="Mutton Masala">
+<h3>Mutton Masala</h3>
+<p>मटण मसाला</p>
+<p class="price">Regular ₹280 | Large ₹440</p>
+</div>
+
+<div class="food-card">
+<img src="images/Mutton-sukha.jpg" alt="Mutton Sukha">
+<h3>Mutton Sukha</h3>
+<p>मटण सुक्का</p>
+<p class="price">₹320</p>
+</div>
+
+</div>
+</section>
+
+<!-- EGG -->
+
+<section class="menu-section">
+<h2>🥚 Egg Special | अंडी स्पेशल</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="images/Egg-masala.jpg" alt="Egg Masala">
+<h3>Egg Masala</h3>
+<p>अंडी मसाला</p>
+<p class="price">Regular ₹130 | Large ₹180</p>
+</div>
+
+<div class="food-card">
+<img src="images/Egg-sukha.jpg" alt="Egg Sukha">
+<h3>Egg Sukha</h3>
+<p>अंडी सुक्की</p>
+<p class="price">₹130</p>
+</div>
+
+</div>
+</section>
+
+<!-- BHAKRI AND RICE -->
+
+<section class="menu-section">
+<h2>🍚 Bhakri & Rice | भाकरी आणि भात</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="images/Tandlachi-Bhakri.jpg" alt="Tandlachi Bhakri">
+<h3>Tandlachi Bhakri</h3>
+<p>तांदळाची भाकरी</p>
+<p class="price">₹25</p>
+</div>
+
+<div class="food-card">
+<img src="images/Rice.jpg" alt="Half Rice">
+<h3>Rice - Half</h3>
+<p>अर्धी भाताची प्लेट</p>
+<p class="price">₹50</p>
+</div>
+
+<div class="food-card">
+<img src="images/Rice.jpg" alt="Full Rice">
+<h3>Rice - Full</h3>
+<p>पूर्ण भाताची प्लेट</p>
+<p class="price">₹70</p>
+</div>
+
+</div>
+</section>
+
+<!-- SPECIAL DISHES -->
+
+<section class="menu-section">
+<h2>🍲 Special Dishes | खास पदार्थ</h2>
+
+<div class="menu-grid">
+
+<div class="food-card">
+<img src="images/Sol-kadi.jpg" alt="Sol Kadi">
+<h3>Sol Kadi</h3>
+<p>सोलकडी</p>
+<p class="price">₹35</p>
+</div>
+
+<div class="food-card">
+<img src="images/Malvani-vade.jpg" alt="Malvani Vade">
+<h3>Malvani Vade</h3>
+<p>मालवानी वडे</p>
+<p class="price">₹50 (4 pcs)</p>
+</div>
+
+</div>
+</section>
+
+<!-- SHOPPING CART -->
+
+<section class="cart-section" id="cart">
+
+<h2>🛒 Your Shopping Cart</h2>
+
+<div class="cart-box">
+
+    <div id="cart-items">
+        <p class="cart-empty">Your cart is empty.</p>
+    </div>
+
+    <div class="cart-total">
+        Total: ₹<span id="cart-total">0</span>
+    </div>
+
+    <p class="cart-note">
+        Note: Fish items with price based on size will be confirmed by WhatsApp.
+    </p>
+
+    <div class="customer-details">
+
+        <h3>Customer Details</h3>
+
+        <input type="text" id="customer-name"
+        placeholder="Enter Your Name" required>
+
+        <textarea id="customer-address"
+        placeholder="Enter Your Full Address" required></textarea>
+
+        <select id="whatsapp-number">
+            <option value="919987401682">
+                WhatsApp 1 - +91 99874 01682
+            </option>
+
+            <option value="917718978187">
+                WhatsApp 2 - +91 77189 78187
+            </option>
+        </select>
+
+        <button class="whatsapp-order-btn"
+        onclick="placeOrder()">
+            📲 Order on WhatsApp
+        </button>
+
+    </div>
+
+</div>
+</section>
+
+<!-- MENU CARD -->
+
+<section class="menu-card-section" id="menu-card">
+<h2>Our Menu Card</h2>
+
+<div class="menu-card-image">
+<img src="images/Malvani-Menu-Card.png"
+alt="Malvani Tadka Menu Card">
+</div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+
+<section class="reviews-section" id="reviews">
+
+    <h2>⭐ Customer Reviews</h2>
+
+    <p class="reviews-intro">
+        तुमचा अनुभव आमच्यासाठी खूप महत्त्वाचा आहे!
+        तुमचा अभिप्राय आम्हाला नक्की कळवा.
+    </p>
+
+    <div class="review-box">
+
+        <div class="review-stars">★★★★★</div>
+
+        <h3>Be Our First Reviewer!</h3>
+
+        <p>
+            Have you enjoyed our authentic homemade Malvani food?
+            Share your experience with us on WhatsApp.
+        </p>
+
+        <a class="review-btn"
+        href="https://wa.me/919987401682?text=Hello%20Malvani%20Tadka%2C%20I%20would%20like%20to%20share%20my%20food%20review."
+        target="_blank">
+            ✍️ Write a Review
+        </a>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<h2>📞 Contact Us</h2>
+
+<p>Order your favourite homemade Malvani food!</p>
+<p>📍 Kolshet Road, Thane West</p>
+
+<p>
+WhatsApp Number 1:
+<a href="https://wa.me/919987401682">
++91 99874 01682
+</a>
+</p>
+
+<p>
+WhatsApp Number 2:
+<a href="https://wa.me/917718978187">
++91 77189 78187
+</a>
+</p>
+
+<p>
+<a class="order-btn"
+href="https://wa.me/919987401682?text=Hello%20Malvani%20Tadka"
+target="_blank">
+Order on WhatsApp 1
+</a>
+
+<a class="order-btn"
+href="https://wa.me/917718978187?text=Hello%20Malvani%20Tadka"
+target="_blank">
+Order on WhatsApp 2
+</a>
+</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<p>© 2026 Malvani Tadka | Made with ❤️</p>
+<p>Authentic Homemade Malvani Food</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let cart = [];
+
+// ADD TO CART BUTTONS
+
+document.querySelectorAll(".food-card").forEach((card) => {
+
+    const name = card.querySelector("h3").innerText;
+
+    const priceElement = card.querySelector(".price, .price-note");
+    const priceText = priceElement ? priceElement.innerText : "";
+
+    let price = null;
+    let variants = null;
+
+    const sizeMatch = priceText.match(
+        /Regular\s*₹(\d+)\s*\|\s*Large\s*₹(\d+)/i
+    );
+
+    let sizeSelect = null;
+
+    if (sizeMatch) {
+
+        variants = {
+            "Regular": Number(sizeMatch[1]),
+            "Large": Number(sizeMatch[2])
+        };
+
+        sizeSelect = document.createElement("select");
+        sizeSelect.className = "size-select";
+
+        sizeSelect.innerHTML = `
+            <option value="Regular">Regular - ₹${sizeMatch[1]}</option>
+            <option value="Large">Large - ₹${sizeMatch[2]}</option>
+        `;
+
+        card.appendChild(sizeSelect);
+
+    } else {
+
+        const priceMatch = priceText.match(/₹\s*(\d+)/);
+
+        if (priceMatch) {
+            price = Number(priceMatch[1]);
+        }
+    }
+
+    const button = document.createElement("button");
+
+    button.className = "add-cart-btn";
+    button.innerText = "🛒 Add to Cart";
+
+    button.addEventListener("click", function () {
+
+        const selectedSize = sizeSelect ? sizeSelect.value : "";
+
+        const selectedPrice = variants
+            ? variants[selectedSize]
+            : price;
+
+        const itemKey = name + selectedSize;
+
+        const existingItem = cart.find(
+            item => item.key === itemKey
+        );
+
+        if (existingItem) {
+
+            existingItem.quantity++;
+
+        } else {
+
+            cart.push({
+                key: itemKey,
+                name: name,
+                size: selectedSize,
+                price: selectedPrice,
+                quantity: 1
+            });
+
+        }
+
+        updateCart();
+
+        alert(name + " added to your cart!");
+
+    });
+
+    card.appendChild(button);
+
+});
+
+// UPDATE CART
+
+function updateCart() {
+
+    const cartItems = document.getElementById("cart-items");
+    const cartTotal = document.getElementById("cart-total");
+
+    let total = 0;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML =
+            '<p class="cart-empty">Your cart is empty.</p>';
+
+        cartTotal.innerText = "0";
+
+        return;
+    }
+
+    cartItems.innerHTML = "";
+
+    cart.forEach((item, index) => {
+
+        let itemAmount = "";
+
+        if (item.price === null) {
+
+            itemAmount = "Price to be confirmed";
+
+        } else {
+
+            const amount = item.price * item.quantity;
+
+            total += amount;
+
+            itemAmount = "₹" + amount;
+
+        }
+
+        const itemDiv = document.createElement("div");
+
+        itemDiv.className = "cart-item";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+
+        const sizeText = document.createElement("div");
+
+        if (item.size) {
+            sizeText.textContent = "Size: " + item.size;
+        }
+
+        const amountText = document.createElement("div");
+        amountText.textContent = itemAmount;
+
+        details.appendChild(title);
+        details.appendChild(sizeText);
+        details.appendChild(amountText);
+
+        const controls = document.createElement("div");
+
+        const quantityInput = document.createElement("input");
+
+        quantityInput.type = "number";
+        quantityInput.min = "1";
+        quantityInput.value = item.quantity;
+        quantityInput.setAttribute(
+            "aria-label",
+            "Quantity for " + item.name
+        );
+
+        quantityInput.addEventListener("change", function () {
+            changeQuantity(index, this.value);
+        });
+
+        const removeButton = document.createElement("button");
+
+        removeButton.className = "remove-btn";
+        removeButton.innerText = "Remove";
+
+        removeButton.addEventListener("click", function () {
+            removeItem(index);
+        });
+
+        controls.appendChild(quantityInput);
+        controls.appendChild(removeButton);
+
+        itemDiv.appendChild(details);
+        itemDiv.appendChild(controls);
+
+        cartItems.appendChild(itemDiv);
+
+    });
+
+    cartTotal.innerText = total;
+
+}
+
+// CHANGE QUANTITY
+
+function changeQuantity(index, value) {
+
+    let quantity = parseInt(value, 10);
+
+    if (isNaN(quantity) || quantity < 1) {
+        quantity = 1;
+    }
+
+    cart[index].quantity = quantity;
+
+    updateCart();
+
+}
+
+// REMOVE ITEM
+
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    updateCart();
+
+}
+
+// PLACE WHATSAPP ORDER
+
+function placeOrder() {
+
+    if (cart.length === 0) {
+
+        alert("Please add items to your cart first.");
+
+        return;
+    }
+
+    const customerName =
+        document.getElementById("customer-name").value.trim();
+
+    const customerAddress =
+        document.getElementById("customer-address").value.trim();
+
+    const whatsappNumber =
+        document.getElementById("whatsapp-number").value;
+
+    if (customerName === "" || customerAddress === "") {
+
+        alert("Please enter your name and address.");
+
+        return;
+    }
+
+    let total = 0;
+
+    let message = "Hello Malvani Tadka!\n\n";
+
+    message += "My Order Details:\n";
+    message += "--------------------\n";
+
+    cart.forEach((item, index) => {
+
+        message += (index + 1) + ". ";
+        message += item.name;
+
+        if (item.size) {
+            message += " (" + item.size + ")";
+        }
+
+        message += " x " + item.quantity;
+
+        if (item.price === null) {
+
+            message += " = Price to be confirmed";
+
+        } else {
+
+            const amount = item.price * item.quantity;
+
+            total += amount;
+
+            message += " = Rs. " + amount;
+
+        }
+
+        message += "\n";
+
+    });
+
+    message += "--------------------\n";
+    message += "Total (priced items): Rs. " + total;
+
+    message += "\n\n";
+    message += "Customer Name: " + customerName;
+
+    message += "\n";
+    message += "Address: " + customerAddress;
+
+    message += "\n\n";
+    message += "Please confirm my order.";
+
+    const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+}
+
+</script>
+
+</body>
+</html>
